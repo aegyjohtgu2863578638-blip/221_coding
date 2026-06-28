@@ -1,0 +1,210 @@
+[
+  {
+    "title": "红石比较器",
+    "description": "比较信号强度、检测容器内容物，是模拟信号处理的核心",
+    "category": "basics",
+    "slug": "comparator",
+    "url": "/basics/comparator",
+    "difficulty": 3
+  },
+  {
+    "title": "投掷器与发射器",
+    "description": "投掷物品或发射特殊物品，是自动化系统的输出端",
+    "category": "basics",
+    "slug": "dropper-dispenser",
+    "url": "/basics/dropper-dispenser",
+    "difficulty": 2
+  },
+  {
+    "title": "漏斗",
+    "description": "物品传输与收集的核心元件，配合比较器可实现物品筛选",
+    "category": "basics",
+    "slug": "hopper",
+    "url": "/basics/hopper",
+    "difficulty": 2
+  },
+  {
+    "title": "侦测器",
+    "description": "检测方块更新并输出红石信号，是自动化机器的基石",
+    "category": "basics",
+    "slug": "observer",
+    "url": "/basics/observer",
+    "difficulty": 2
+  },
+  {
+    "title": "活塞与粘性活塞",
+    "description": "推动方块的基础机械元件，粘性活塞可拉回方块",
+    "category": "basics",
+    "slug": "piston",
+    "url": "/basics/piston",
+    "difficulty": 2
+  },
+  {
+    "title": "红石粉",
+    "description": "红石电路的基础，用于传输红石信号",
+    "category": "basics",
+    "slug": "redstone-dust",
+    "url": "/basics/redstone-dust",
+    "difficulty": 1
+  },
+  {
+    "title": "红石火把",
+    "description": "最基础的红石信号源，可作为非门使用",
+    "category": "basics",
+    "slug": "redstone-torch",
+    "url": "/basics/redstone-torch",
+    "difficulty": 1
+  },
+  {
+    "title": "红石中继器",
+    "description": "延长信号传输距离，可设置延迟",
+    "category": "basics",
+    "slug": "repeater",
+    "url": "/basics/repeater",
+    "difficulty": 2
+  },
+  {
+    "title": "全自动钓鱼机",
+    "description": "利用音符盒和绊线钩实现 AFK 自动钓鱼，获取附魔书和宝藏物品",
+    "category": "advanced",
+    "slug": "afk-fish-farm",
+    "url": "/advanced/afk-fish-farm",
+    "difficulty": 2
+  },
+  {
+    "title": "全自动炼药机",
+    "description": "利用漏斗和红石比较器实现自动炼药，一键批量生产各类药水",
+    "category": "advanced",
+    "slug": "auto-brewing",
+    "url": "/advanced/auto-brewing",
+    "difficulty": 4
+  },
+  {
+    "title": "全自动农场",
+    "description": "利用村民、侦测器和漏斗实现全自动农作物种植与收集",
+    "category": "advanced",
+    "slug": "auto-farm",
+    "url": "/advanced/auto-farm",
+    "difficulty": 3
+  },
+  {
+    "title": "全自动熔炉组",
+    "description": "配合漏斗和矿车实现全自动烧炼，支持多物品并行处理",
+    "category": "advanced",
+    "slug": "auto-furnace",
+    "url": "/advanced/auto-furnace",
+    "difficulty": 3
+  },
+  {
+    "title": "全自动竹子机",
+    "description": "利用侦测器和活塞实现全自动竹子收割，配合骨粉催熟大幅提升效率",
+    "category": "advanced",
+    "slug": "bamboo-farm",
+    "url": "/advanced/bamboo-farm",
+    "difficulty": 2
+  },
+  {
+    "title": "全自动刷石机",
+    "description": "利用水流和岩浆自动生成圆石，配合TNT复制实现高效刷石",
+    "category": "advanced",
+    "slug": "cobblestone-generator",
+    "url": "/advanced/cobblestone-generator",
+    "difficulty": 3
+  },
+  {
+    "title": "飞行器",
+    "description": "利用活塞和粘液块的 BUD 特性实现单向/双向飞行器",
+    "category": "advanced",
+    "slug": "flying-machine",
+    "url": "/advanced/flying-machine",
+    "difficulty": 4
+  },
+  {
+    "title": "铁傀儡农场",
+    "description": "利用村民生成铁傀儡并自动击杀，实现无限铁锭产出",
+    "category": "advanced",
+    "slug": "iron-farm",
+    "url": "/advanced/iron-farm",
+    "difficulty": 4
+  },
+  {
+    "title": "物品分类机",
+    "description": "利用比较器检测漏斗物品数量，实现多物品自动分类存储",
+    "category": "advanced",
+    "slug": "item-sorter",
+    "url": "/advanced/item-sorter",
+    "difficulty": 3
+  },
+  {
+    "title": "刷怪塔",
+    "description": "高效收集怪物掉落物，包括经验、火药、骨头等资源",
+    "category": "advanced",
+    "slug": "mob-farm",
+    "url": "/advanced/mob-farm",
+    "difficulty": 3
+  },
+  {
+    "title": "猪人塔（金锭农场）",
+    "description": "利用地狱传送门批量生成僵尸猪人，高效获取金锭和经验值",
+    "category": "advanced",
+    "slug": "pigman-farm",
+    "url": "/advanced/pigman-farm",
+    "difficulty": 4
+  },
+  {
+    "title": "袭击农场",
+    "description": "利用村庄袭击事件批量获取绿宝石、不死图腾和大量经验",
+    "category": "advanced",
+    "slug": "raid-farm",
+    "url": "/advanced/raid-farm",
+    "difficulty": 5
+  },
+  {
+    "title": "红石隐藏门",
+    "description": "3x3、4x4 甚至更大的活塞隐藏门，展示红石机械美学",
+    "category": "advanced",
+    "slug": "redstone-door",
+    "url": "/advanced/redstone-door",
+    "difficulty": 3
+  },
+  {
+    "title": "潜影盒装载机",
+    "description": "自动将物品装入潜影盒并输出，是大型存储系统的核心",
+    "category": "advanced",
+    "slug": "shulker-loader",
+    "url": "/advanced/shulker-loader",
+    "difficulty": 4
+  },
+  {
+    "title": "全自动甘蔗机",
+    "description": "利用侦测器检测甘蔗生长，活塞自动收割，零骨粉消耗",
+    "category": "advanced",
+    "slug": "sugar-cane-farm",
+    "url": "/advanced/sugar-cane-farm",
+    "difficulty": 2
+  },
+  {
+    "title": "全自动树场",
+    "description": "使用 TNT 复制和活塞推动实现高效木材/树苗农场",
+    "category": "advanced",
+    "slug": "tree-farm",
+    "url": "/advanced/tree-farm",
+    "difficulty": 4
+  },
+  {
+    "title": "村民交易所",
+    "description": "集中管理村民交易，配合僵尸村民治愈实现永久折扣",
+    "category": "advanced",
+    "slug": "villager-hall",
+    "url": "/advanced/villager-hall",
+    "difficulty": 4
+  },
+  {
+    "title": "经验农场",
+    "description": "利用刷怪笼或守卫者农场实现高效经验值获取和装备修复",
+    "category": "advanced",
+    "slug": "xp-farm",
+    "url": "/advanced/xp-farm",
+    "difficulty": 4
+  }
+]
