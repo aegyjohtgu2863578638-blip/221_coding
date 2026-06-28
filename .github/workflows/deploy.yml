@@ -1,5 +1,6 @@
 name: Deploy to GitHub Pages
 
+# 当推送到 master 分支时自动构建并部署到 GitHub Pages
 on:
   push:
     branches: [master]
