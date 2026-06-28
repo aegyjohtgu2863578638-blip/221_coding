@@ -64,7 +64,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} MC 红石攻略 - 非 Mojang 官方
           </p>
           <a
-            href="https://github.com"
+            href="https://github.com/aegyjohtgu2863578638-blip/221_coding"
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs text-[#6A6050] transition-colors hover:text-[#FF9A80]"

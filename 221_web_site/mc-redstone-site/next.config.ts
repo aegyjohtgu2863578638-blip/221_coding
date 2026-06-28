@@ -1,12 +1,16 @@
 import type { NextConfig } from "next";
 
+const basePath = "/221_coding";
+
 const nextConfig: NextConfig = {
   output: "export",
   pageExtensions: ["ts", "tsx", "mdx"],
-  // GitHub Pages 部署在子路径下，repo 名为 221_coding
-  basePath: "/221_coding",
+  basePath,
   images: {
     unoptimized: true,
+  },
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
   },
 };
 

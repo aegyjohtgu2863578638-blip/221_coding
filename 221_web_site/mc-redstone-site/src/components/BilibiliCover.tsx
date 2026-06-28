@@ -12,7 +12,7 @@ let coverMapPromise: Promise<Record<string, string>> | null = null;
 
 function getCoverMap(): Promise<Record<string, string>> {
   if (!coverMapPromise) {
-    coverMapPromise = fetch("/221_coding/cover-urls.json")
+    coverMapPromise = fetch(`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/cover-urls.json`)
       .then((res) => res.json())
       .catch(() => ({}));
   }
