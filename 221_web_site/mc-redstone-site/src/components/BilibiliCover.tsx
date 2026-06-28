@@ -7,57 +7,16 @@ interface BilibiliCoverProps {
   title: string;
 }
 
-function extractVideoId(url: string): { type: "bvid" | "aid"; value: string } | null {
-  const bvMatch = url.match(/BV[a-zA-Z0-9]+/);
-  if (bvMatch) return { type: "bvid", value: bvMatch[0] };
-  const avMatch = url.match(/av(\d+)/i);
-  if (avMatch) return { type: "aid", value: avMatch[1] };
-  return null;
-}
+// 全局缓存封面映射表，避免重复请求
+let coverMapPromise: Promise<Record<string, string>> | null = null;
 
-// 使用 JSONP 方式绕过 CORS 限制
-function fetchBilibiliCover(videoId: { type: "bvid" | "aid"; value: string }): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const callbackName = `bilibili_jsonp_${Date.now()}_${Math.random().toString(36).slice(2)}`;
-    const apiUrl =
-      videoId.type === "bvid"
-        ? `https://api.bilibili.com/x/web-interface/view?bvid=${videoId.value}&callback=${callbackName}`
-        : `https://api.bilibili.com/x/web-interface/view?aid=${videoId.value}&callback=${callbackName}`;
-
-    const script = document.createElement("script");
-    script.src = apiUrl;
-
-    const timeout = setTimeout(() => {
-      cleanup();
-      reject(new Error("timeout"));
-    }, 8000);
-
-    (window as unknown as Record<string, unknown>)[callbackName] = (data: { data?: { pic?: string } }) => {
-      clearTimeout(timeout);
-      cleanup();
-      if (data?.data?.pic) {
-        // B站封面可能返回 http 链接，转为 https
-        resolve(data.data.pic.replace(/^http:/, "https:"));
-      } else {
-        reject(new Error("no cover"));
-      }
-    };
-
-    script.onerror = () => {
-      clearTimeout(timeout);
-      cleanup();
-      reject(new Error("script error"));
-    };
-
-    function cleanup() {
-      delete (window as unknown as Record<string, unknown>)[callbackName];
-      if (script.parentNode) {
-        script.parentNode.removeChild(script);
-      }
-    }
-
-    document.head.appendChild(script);
-  });
+function getCoverMap(): Promise<Record<string, string>> {
+  if (!coverMapPromise) {
+    coverMapPromise = fetch("/221_coding/cover-urls.json")
+      .then((res) => res.json())
+      .catch(() => ({}));
+  }
+  return coverMapPromise;
 }
 
 export default function BilibiliCover({ videoUrl, title }: BilibiliCoverProps) {
@@ -67,15 +26,12 @@ export default function BilibiliCover({ videoUrl, title }: BilibiliCoverProps) {
 
   useEffect(() => {
     mountedRef.current = true;
-    const videoId = extractVideoId(videoUrl);
-    if (!videoId) {
-      setLoading(false);
-      return;
-    }
 
-    fetchBilibiliCover(videoId)
-      .then((url) => {
-        if (mountedRef.current) setCoverUrl(url);
+    getCoverMap()
+      .then((map) => {
+        if (mountedRef.current) {
+          setCoverUrl(map[videoUrl] || "");
+        }
       })
       .catch(() => {})
       .finally(() => {
