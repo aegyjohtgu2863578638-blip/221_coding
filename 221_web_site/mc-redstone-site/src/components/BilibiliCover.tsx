@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 interface BilibiliCoverProps {
   videoUrl: string;
@@ -15,37 +15,76 @@ function extractVideoId(url: string): { type: "bvid" | "aid"; value: string } | 
   return null;
 }
 
+// 使用 JSONP 方式绕过 CORS 限制
+function fetchBilibiliCover(videoId: { type: "bvid" | "aid"; value: string }): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const callbackName = `bilibili_jsonp_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    const apiUrl =
+      videoId.type === "bvid"
+        ? `https://api.bilibili.com/x/web-interface/view?bvid=${videoId.value}&callback=${callbackName}`
+        : `https://api.bilibili.com/x/web-interface/view?aid=${videoId.value}&callback=${callbackName}`;
+
+    const script = document.createElement("script");
+    script.src = apiUrl;
+
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error("timeout"));
+    }, 8000);
+
+    (window as unknown as Record<string, unknown>)[callbackName] = (data: { data?: { pic?: string } }) => {
+      clearTimeout(timeout);
+      cleanup();
+      if (data?.data?.pic) {
+        // B站封面可能返回 http 链接，转为 https
+        resolve(data.data.pic.replace(/^http:/, "https:"));
+      } else {
+        reject(new Error("no cover"));
+      }
+    };
+
+    script.onerror = () => {
+      clearTimeout(timeout);
+      cleanup();
+      reject(new Error("script error"));
+    };
+
+    function cleanup() {
+      delete (window as unknown as Record<string, unknown>)[callbackName];
+      if (script.parentNode) {
+        script.parentNode.removeChild(script);
+      }
+    }
+
+    document.head.appendChild(script);
+  });
+}
+
 export default function BilibiliCover({ videoUrl, title }: BilibiliCoverProps) {
   const [coverUrl, setCoverUrl] = useState<string>("");
   const [loading, setLoading] = useState(true);
+  const mountedRef = useRef(true);
 
   useEffect(() => {
+    mountedRef.current = true;
     const videoId = extractVideoId(videoUrl);
     if (!videoId) {
       setLoading(false);
       return;
     }
 
-    // 直接调用 B站 API（静态导出不支持 API 路由）
-    const apiUrl =
-      videoId.type === "bvid"
-        ? `https://api.bilibili.com/x/web-interface/view?bvid=${videoId.value}`
-        : `https://api.bilibili.com/x/web-interface/view?aid=${videoId.value}`;
-
-    fetch(apiUrl)
-      .then((res) => {
-        if (!res.ok) return null;
-        const ct = res.headers.get("content-type") || "";
-        if (!ct.includes("application/json")) return null;
-        return res.json();
-      })
-      .then((data) => {
-        if (data?.data?.pic) {
-          setCoverUrl(data.data.pic);
-        }
+    fetchBilibiliCover(videoId)
+      .then((url) => {
+        if (mountedRef.current) setCoverUrl(url);
       })
       .catch(() => {})
-      .finally(() => setLoading(false));
+      .finally(() => {
+        if (mountedRef.current) setLoading(false);
+      });
+
+    return () => {
+      mountedRef.current = false;
+    };
   }, [videoUrl]);
 
   return (
